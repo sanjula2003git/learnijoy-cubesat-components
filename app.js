@@ -369,7 +369,7 @@ loader.load(
     modelReady = true;
     loadingBar.style.width = '100%';
     loadingStatus.textContent = 'All systems ready';
-    applyHighlight(0);
+    applyHighlight(currentSection);
     setTimeout(() => loadingPanel.classList.add('done'), 420);
   },
   event => {
@@ -500,7 +500,10 @@ function animate(now) {
   renderer.render(scene, camera);
 }
 
+const requestedSection = Number.parseInt(new URLSearchParams(window.location.search).get('section') ?? '0', 10);
+const initialSection = Number.isFinite(requestedSection) ? Math.max(0, Math.min(requestedSection, sections.length - 1)) : 0;
+
 buildNavigation();
-selectSection(0, false);
+selectSection(initialSection, false);
 resizeRenderer();
 requestAnimationFrame(animate);
