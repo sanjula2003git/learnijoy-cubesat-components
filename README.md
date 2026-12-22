@@ -36,8 +36,9 @@ Basic embed:
   src="https://learnijoy-cubesat-components.vercel.app/"
   title="CubeSat structure and core components"
   width="100%"
-  height="1750"
+  height="2850"
   style="border:0"
+  scrolling="no"
   loading="lazy"
   allow="autoplay; fullscreen"
   allowfullscreen>
