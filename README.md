@@ -1,0 +1,45 @@
+# CubeSat Structure and Core Components
+
+Static interactive lesson for the Learnijoy space-engineering blog prototype. The page uses a content-first layout designed to be embedded intact in a Blogger post.
+
+## Contents
+
+- `index.html` — accessible lesson interface
+- `app.js` — Three.js model loading, camera moves, highlights, navigation, and narration
+- `styles.css` — responsive presentation
+- `models/learnijoy-cubesat-v1.glb` — original CubeSat model
+- `audio/` — six narration tracks
+- `vendor/` — local Three.js runtime; no CDN is required
+
+## Preview locally
+
+Serve this directory through a local web server; browser security rules prevent loading the GLB directly from a `file://` address.
+
+Example:
+
+```powershell
+node serve.mjs
+```
+
+Then visit `http://127.0.0.1:4173/`.
+
+## Embed the exact layout in Blogger
+
+The complete page can be shown inside a Blogger post without losing its design or interaction. Deploy this folder first, then replace `PUBLIC_LESSON_URL_HERE` in `blogger-embed-snippet.html` with the public URL. In Blogger, switch the post editor to **HTML view** and paste the snippet.
+
+The introduction remains above the 3D explorer inside the embedded page. Component buttons remain beside the model, and narration stays in its own audio panel. Browser audio begins only after a learner clicks the lesson or audio control.
+
+Basic embed:
+
+```html
+<iframe
+  src="https://example.com/cubesat-components/"
+  title="CubeSat structure and core components"
+  width="100%"
+  height="1750"
+  style="border:0"
+  loading="lazy"
+  allow="autoplay; fullscreen"
+  allowfullscreen>
+</iframe>
+```

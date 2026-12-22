@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="An interactive 3D introduction to CubeSat structure and core components.">
+  <title>CubeSat Structure and Core Components | Learnijoy</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="lesson-shell" id="lessonShell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Learnijoy interactive lesson home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>LEARNIJOY</span>
+      </a>
+      <div class="lesson-kicker">
+        <span>SPACE ENGINEERING</span>
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>MICROLESSON 01</span>
+      </div>
+      <button class="icon-button" id="fullscreenButton" type="button" aria-label="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5m13 5h5v-5"/></svg>
+      </button>
+    </header>
+
+    <section class="intro-section" id="intro" aria-labelledby="lessonTitle">
+      <div class="intro-copy">
+        <p class="eyebrow">INTERACTIVE SPACE ENGINEERING GUIDE</p>
+        <h1 id="lessonTitle">CubeSat Structure and Core Components</h1>
+        <p class="intro-lede">A CubeSat may be small, but it contains the same essential systems found in much larger spacecraft. Its frame, power supply, computer, radio, and payload must work together within a tightly limited volume.</p>
+        <div class="intro-body">
+          <p>This short lesson introduces those systems using a cutaway 1U CubeSat. Begin with the written explanation, then use the interactive model below to rotate the spacecraft and examine each component.</p>
+          <p>Select the component buttons beside the model to change the camera view and highlight the corresponding hardware. Narration is provided separately for every section, so you can read, listen, or use both.</p>
+        </div>
+        <div class="orientation-row">
+          <span><b>Level</b> Foundation</span>
+          <span><b>Duration</b> 4–5 min</span>
+          <span><b>Prerequisites</b> None</span>
+        </div>
+        <button class="primary-button" id="startButton" type="button">
+          <span>Explore the 3D model</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+
+      <aside class="learning-card" aria-label="Lesson orientation">
+        <p class="card-label">LESSON ORIENTATION</p>
+        <div class="orientation-item">
+          <span>01</span>
+          <div><strong>Goal</strong><p>Introduce the major systems contained in a small CubeSat.</p></div>
+        </div>
+        <div class="orientation-item">
+          <span>02</span>
+          <div><strong>Learning outcome</strong><p>Identify six component groups and describe their basic functions.</p></div>
+        </div>
+        <div class="orientation-item">
+          <span>03</span>
+          <div><strong>How to use it</strong><p>Choose a component, rotate the model, and play its narration.</p></div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="explorer-heading" id="explorer">
+      <div>
+        <p class="eyebrow">INTERACTIVE MODEL</p>
+        <h2>Explore the CubeSat in 3D</h2>
+      </div>
+      <p>Choose a component to focus the camera and reveal its role in the spacecraft.</p>
+    </div>
+
+    <section class="workspace" aria-label="Interactive CubeSat lesson">
+      <aside class="chapter-rail" aria-label="Lesson sections">
+        <div class="rail-line" aria-hidden="true"></div>
+        <div id="sectionNavigation" class="section-navigation"></div>
+      </aside>
+
+      <section class="model-stage" id="modelStage" aria-label="Interactive 3D CubeSat model">
+        <canvas id="modelCanvas" tabindex="0" aria-label="Rotatable 3D cutaway model of a CubeSat"></canvas>
+
+        <div class="stage-wash" aria-hidden="true"></div>
+        <div class="stage-label">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>1U EDUCATIONAL CUTAWAY</span>
+        </div>
+
+        <div class="orientation-cube" aria-hidden="true">
+          <span>+Z</span>
+          <div class="mini-cube"><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="viewer-tools" aria-label="Model controls">
+          <button id="resetViewButton" type="button" title="Reset model view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.68M4 4v4.68h4.68"/></svg>
+            <span>Reset view</span>
+          </button>
+          <span class="tool-separator"></span>
+          <span class="drag-hint"><span aria-hidden="true">↔</span> Drag to rotate · Scroll to zoom</span>
+        </div>
+
+        <div class="loading-panel" id="loadingPanel" role="status" aria-live="polite">
+          <div class="loading-orbit" aria-hidden="true"><span></span></div>
+          <strong>Preparing the CubeSat</strong>
+          <span id="loadingStatus">Loading 3D systems…</span>
+          <div class="loading-track"><i id="loadingBar"></i></div>
+        </div>
+
+        <div class="fallback-panel" id="fallbackPanel" hidden>
+          <img src="./images/cubesat-preview.png" alt="Cutaway model of a CubeSat with structural rails, solar cells, internal electronics, antennas, and camera payload.">
+          <p>The interactive viewer could not start. The lesson text and narration remain available.</p>
+        </div>
+      </section>
+
+      <article class="lesson-panel" aria-live="polite">
+        <div class="panel-meta">
+          <span id="sectionCounter">01 / 06</span>
+          <span id="sectionCategory">SPACECRAFT SYSTEM</span>
+        </div>
+
+        <div class="progress-track" aria-label="Lesson progress">
+          <i id="progressBar"></i>
+        </div>
+
+        <div class="lesson-copy">
+          <p class="section-number" id="sectionNumber">SECTION 01</p>
+          <h2 id="sectionTitle">A Compact Spacecraft</h2>
+          <p id="sectionText">A CubeSat is a compact spacecraft built from standardized units. A one-unit, or 1U, CubeSat is roughly ten centimetres across. Although small, it still combines structure, electrical power, computing, communication, and a mission payload. These systems must operate together within strict limits on mass, space, energy, and temperature.</p>
+
+          <div class="focus-switch" id="focusSwitch" hidden>
+            <span>Focus:</span>
+            <button type="button" data-focus="antenna" class="active">Antenna</button>
+            <button type="button" data-focus="payload">Payload</button>
+          </div>
+
+          <div class="takeaway">
+            <span class="takeaway-icon" aria-hidden="true">◇</span>
+            <div>
+              <small>NOTICE IN THE MODEL</small>
+              <p id="modelCue">Rotate the complete spacecraft and locate the external frame, blue solar cells, internal modules, antennas, and camera.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="audio-card">
+          <button class="audio-play" id="audioButton" type="button" aria-label="Play narration">
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+          </button>
+          <div class="audio-details">
+            <div><strong>Narration</strong><span id="audioDuration">~20 sec</span></div>
+            <div class="audio-progress"><i id="audioProgress"></i></div>
+          </div>
+          <button class="replay-button" id="replayButton" type="button" aria-label="Replay narration" title="Replay narration">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.68M4 4v4.68h4.68"/></svg>
+          </button>
+          <audio id="narration" preload="metadata"></audio>
+        </div>
+
+        <nav class="lesson-controls" aria-label="Lesson navigation">
+          <button id="previousButton" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+            <span>Previous</span>
+          </button>
+          <button id="nextButton" class="next-button" type="button">
+            <span>Next section</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+        </nav>
+
+        <button class="restart-button" id="restartButton" type="button">
+          Restart lesson
+        </button>
+      </article>
+    </section>
+
+    <footer class="accessibility-note">
+      <span class="sr-only">Model description:</span>
+      A cutaway 3D model of a one-unit CubeSat showing its structural frame, solar cells, battery, onboard computer, antennas, and payload camera.
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+  <noscript>This interactive lesson requires JavaScript. A preview image is available in the images folder.</noscript>
+</body>
+</html>
