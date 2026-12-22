@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050c16">
+  <meta name="description" content="Compact interactive 3D CubeSat viewer for article embeds.">
+  <title>Interactive 3D CubeSat | Learnijoy</title>
+  <link rel="stylesheet" href="./embed.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main class="embed-shell" id="lessonShell">
+    <header class="embed-header">
+      <a class="brand" href="https://learnijoy-cubesat-components.vercel.app/" target="_blank" rel="noopener" aria-label="Open the complete Learnijoy lesson">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>LEARNIJOY</span>
+      </a>
+      <p><span class="status-dot" aria-hidden="true"></span> Interactive 1U CubeSat</p>
+      <button class="icon-button" id="fullscreenButton" type="button" aria-label="Enter fullscreen" title="Fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5m13 5h5v-5"/></svg>
+      </button>
+    </header>
+
+    <nav id="sectionNavigation" class="section-navigation" aria-label="CubeSat components"></nav>
+
+    <section class="model-stage" id="modelStage" aria-label="Interactive 3D CubeSat model">
+      <canvas id="modelCanvas" tabindex="0" aria-label="Rotatable 3D cutaway model of a CubeSat"></canvas>
+      <div class="stage-wash" aria-hidden="true"></div>
+      <div class="stage-label"><span class="status-dot" aria-hidden="true"></span><span>DRAG TO ROTATE · SCROLL TO ZOOM</span></div>
+
+      <div class="viewer-tools" aria-label="Model controls">
+        <button id="resetViewButton" type="button" title="Reset model view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.68M4 4v4.68h4.68"/></svg>
+          <span>Reset</span>
+        </button>
+      </div>
+
+      <div class="loading-panel" id="loadingPanel" role="status" aria-live="polite">
+        <div class="loading-orbit" aria-hidden="true"><span></span></div>
+        <strong>Preparing the CubeSat</strong>
+        <span id="loadingStatus">Loading 3D systems…</span>
+        <div class="loading-track"><i id="loadingBar"></i></div>
+      </div>
+
+      <div class="fallback-panel" id="fallbackPanel" hidden>
+        <img src="./images/cubesat-preview.png" alt="Cutaway model of a CubeSat.">
+        <p>The interactive model could not start.</p>
+      </div>
+    </section>
+
+    <section class="media-details" aria-live="polite">
+      <div class="component-copy">
+        <p id="sectionCategory">SPACECRAFT SYSTEM</p>
+        <h2 id="sectionTitle">A Compact Spacecraft</h2>
+        <p id="modelCue">Rotate the spacecraft to locate its frame, solar cells, internal modules, antennas, and camera.</p>
+        <div class="focus-switch" id="focusSwitch" hidden>
+          <span>Focus:</span>
+          <button type="button" data-focus="antenna" class="active">Antenna</button>
+          <button type="button" data-focus="payload">Payload</button>
+        </div>
+      </div>
+
+      <div class="audio-card">
+        <button class="audio-play" id="audioButton" type="button" aria-label="Play narration">
+          <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg>
+          <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+        </button>
+        <div class="audio-details">
+          <div><strong>Component narration</strong><span id="audioDuration">~20 sec</span></div>
+          <div class="audio-progress"><i id="audioProgress"></i></div>
+        </div>
+        <button class="replay-button" id="replayButton" type="button" aria-label="Replay narration" title="Replay narration">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.34-5.66L4 8.68M4 4v4.68h4.68"/></svg>
+        </button>
+        <audio id="narration" preload="metadata"></audio>
+      </div>
+    </section>
+
+    <div class="app-stubs" aria-hidden="true">
+      <span id="sectionCounter"></span><span id="sectionNumber"></span><span id="sectionText"></span>
+      <i id="progressBar"></i><button id="previousButton" type="button"></button>
+      <button id="nextButton" type="button"><span></span></button><button id="startButton" type="button"></button>
+      <button id="restartButton" type="button"></button><span id="intro"></span><span id="explorer"></span>
+    </div>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

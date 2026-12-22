@@ -10,6 +10,8 @@ Static interactive lesson for the Learnijoy space-engineering blog prototype. Th
 - `models/learnijoy-cubesat-v1.glb` — original CubeSat model
 - `audio/` — six narration tracks
 - `vendor/` — local Three.js runtime; no CDN is required
+- `embed.html` and `embed.css` — compact article media block containing only the 3D viewer, component controls, and narration
+- `blogger-article-template.html` — Blogger-native article content with the compact 3D media block in place of a wide image
 
 ## Preview locally
 
