@@ -25,7 +25,7 @@ Then visit `http://127.0.0.1:4173/`.
 
 ## Embed the exact layout in Blogger
 
-The complete page can be shown inside a Blogger post without losing its design or interaction. Deploy this folder first, then replace `PUBLIC_LESSON_URL_HERE` in `blogger-embed-snippet.html` with the public URL. In Blogger, switch the post editor to **HTML view** and paste the snippet.
+The live lesson is available at <https://learnijoy-cubesat-components.vercel.app/>. To show the complete page inside a Blogger post without losing its design or interaction, switch the post editor to **HTML view** and paste the contents of `blogger-embed-snippet.html`.
 
 The introduction remains above the 3D explorer inside the embedded page. Component buttons remain beside the model, and narration stays in its own audio panel. Browser audio begins only after a learner clicks the lesson or audio control.
 
@@ -33,7 +33,7 @@ Basic embed:
 
 ```html
 <iframe
-  src="https://example.com/cubesat-components/"
+  src="https://learnijoy-cubesat-components.vercel.app/"
   title="CubeSat structure and core components"
   width="100%"
   height="1750"
