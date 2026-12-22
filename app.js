@@ -91,12 +91,25 @@ const sections = [
   }
 ];
 
+const sectionLabels = [
+  [{ group: 'CubeSat_Root', text: 'Complete 1U CubeSat' }],
+  [{ group: 'GROUP_Structural_Frame', text: 'Structural frame' }],
+  [{ group: 'GROUP_Solar_Panels', text: 'Solar panels' }],
+  [{ group: 'GROUP_Power_System', text: 'Battery + power system' }],
+  [{ group: 'GROUP_Onboard_Computer', text: 'Onboard computer' }],
+  [
+    { group: 'GROUP_Communication_Antenna', text: 'Communication antenna' },
+    { group: 'GROUP_Mission_Payload', text: 'Camera payload' }
+  ]
+];
+
 const canvas = document.querySelector('#modelCanvas');
 const modelStage = document.querySelector('#modelStage');
 const loadingPanel = document.querySelector('#loadingPanel');
 const loadingStatus = document.querySelector('#loadingStatus');
 const loadingBar = document.querySelector('#loadingBar');
 const fallbackPanel = document.querySelector('#fallbackPanel');
+const modelLabels = document.querySelector('#modelLabels');
 const sectionNavigation = document.querySelector('#sectionNavigation');
 const sectionCounter = document.querySelector('#sectionCounter');
 const sectionCategory = document.querySelector('#sectionCategory');
@@ -128,6 +141,7 @@ let finalFocus = 'antenna';
 let finalTransitionDone = false;
 let speechFallbackActive = false;
 let pointerDown = null;
+let activeLabels = [];
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -261,6 +275,43 @@ function applyHighlight(sectionIndex) {
   });
 }
 
+function updateModelLabels() {
+  if (!modelLabels) return;
+  modelLabels.replaceChildren();
+  activeLabels = [];
+  if (!modelReady || !modelRoot) return;
+
+  sectionLabels[currentSection].forEach((definition, index) => {
+    const target = definition.group === 'CubeSat_Root' ? modelRoot : modelRoot.getObjectByName(definition.group);
+    if (!target) return;
+
+    const anchor = new THREE.Box3().setFromObject(target).getCenter(new THREE.Vector3());
+    const label = document.createElement('span');
+    label.className = 'model-label';
+    label.textContent = definition.text;
+    label.style.setProperty('--label-accent', sections[currentSection].accent);
+    label.dataset.offset = String(index);
+    modelLabels.append(label);
+    activeLabels.push({ element: label, anchor, index });
+  });
+}
+
+function positionModelLabels() {
+  if (!activeLabels.length) return;
+  const width = modelStage.clientWidth;
+  const height = modelStage.clientHeight;
+
+  activeLabels.forEach(({ element, anchor, index }) => {
+    const projected = anchor.clone().project(camera);
+    const visible = projected.z > -1 && projected.z < 1;
+    const x = Math.max(62, Math.min(width - 62, (projected.x * .5 + .5) * width));
+    const separation = activeLabels.length > 1 ? (index === 0 ? -44 : 44) : 0;
+    const y = Math.max(54, Math.min(height - 36, (-projected.y * .5 + .5) * height + separation));
+    element.hidden = !visible;
+    element.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
+  });
+}
+
 function tweenCamera(position, target, duration = 1050) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) duration = 0;
   cameraTween = {
@@ -310,6 +361,7 @@ function selectSection(index, autoNarrate = false) {
   focusSwitch.querySelectorAll('button').forEach(button => button.classList.toggle('active', button.dataset.focus === 'antenna'));
   updateNavigationState();
   applyHighlight(currentSection);
+  updateModelLabels();
   tweenCamera(section.camera, section.target);
   setNarration(section, autoNarrate);
 }
@@ -370,6 +422,7 @@ loader.load(
     loadingBar.style.width = '100%';
     loadingStatus.textContent = 'All systems ready';
     applyHighlight(currentSection);
+    updateModelLabels();
     setTimeout(() => loadingPanel.classList.add('done'), 420);
   },
   event => {
@@ -496,6 +549,7 @@ function animate(now) {
   requestAnimationFrame(animate);
   updateCameraTween(now);
   controls.update();
+  positionModelLabels();
   ring.rotation.z += 0.0014;
   renderer.render(scene, camera);
 }

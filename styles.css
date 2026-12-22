@@ -223,6 +223,10 @@ svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width:
 }
 
 #modelCanvas { width: 100%; height: 100%; display: block; position: absolute; inset: 0; cursor: grab; }
+.model-label-layer { position:absolute; inset:0; z-index:4; overflow:hidden; pointer-events:none; }
+.model-label { position:absolute; left:0; top:0; padding:7px 10px; border:1px solid color-mix(in srgb,var(--label-accent) 70%,transparent); border-radius:999px; color:#f4fbff; background:rgba(3,12,21,.88); box-shadow:0 0 24px color-mix(in srgb,var(--label-accent) 24%,transparent); backdrop-filter:blur(8px); font-size:10px; font-weight:800; letter-spacing:.035em; white-space:nowrap; will-change:transform; }
+.model-label::after { content:""; position:absolute; top:100%; left:50%; width:1px; height:20px; background:linear-gradient(var(--label-accent),transparent); }
+.model-label::before { content:""; position:absolute; top:calc(100% + 17px); left:calc(50% - 3px); width:7px; height:7px; border-radius:50%; background:var(--label-accent); box-shadow:0 0 12px var(--label-accent); }
 #modelCanvas:active { cursor: grabbing; }
 
 .stage-wash {

@@ -72,6 +72,26 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 #modelCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
 #modelCanvas:active { cursor: grabbing; }
 .stage-wash { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(5,13,23,.26), transparent 28%, transparent 70%, rgba(3,8,15,.42)); }
+.model-label-layer { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+.model-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 7px 10px;
+  border: 1px solid color-mix(in srgb, var(--label-accent) 70%, transparent);
+  border-radius: 999px;
+  color: #f4fbff;
+  background: rgba(3, 12, 21, .88);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--label-accent) 24%, transparent);
+  backdrop-filter: blur(8px);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .035em;
+  white-space: nowrap;
+  will-change: transform;
+}
+.model-label::after { content: ""; position: absolute; top: 100%; left: 50%; width: 1px; height: 20px; background: linear-gradient(var(--label-accent), transparent); }
+.model-label::before { content: ""; position: absolute; top: calc(100% + 17px); left: calc(50% - 3px); width: 7px; height: 7px; border-radius: 50%; background: var(--label-accent); box-shadow: 0 0 12px var(--label-accent); }
 .stage-label { position: absolute; left: 18px; top: 16px; display: flex; align-items: center; gap: 9px; color: #7590a5; font-size: 9px; font-weight: 800; letter-spacing: .14em; }
 .viewer-tools { position: absolute; right: 14px; bottom: 14px; }
 .viewer-tools button { min-height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 12px; border: 1px solid rgba(98,230,255,.22); border-radius: 9px; color: #a4bdcf; background: rgba(5,16,27,.83); cursor: pointer; backdrop-filter: blur(10px); }
